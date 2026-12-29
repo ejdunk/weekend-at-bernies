@@ -15,16 +15,18 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         fetch-depth: 0
         persist-credentials: true
     
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        # Script is stdlib-only, so track the latest stable Python. A pinned version
+        # breaks once ubuntu-latest moves to an image that no longer offers it.
+        python-version: '3.x'
     
     - name: Configure Git
       run: |
